@@ -28,7 +28,7 @@ const inter = Inter({
 })
 
 const OG_DESCRIPTION =
-  'Full Stack Engineer in the UAE, available immediately. Sole engineer of NezeX One, a multi-tenant cloud ERP live in the UAE.'
+  'Full Stack Engineer in the UAE, available immediately. Sole engineer of NezeX One, a unified, multi-tenant SaaS ERP live in the UAE.'
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
