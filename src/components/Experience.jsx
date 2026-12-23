@@ -12,10 +12,10 @@ const experiences = [
     duration: 'Jan 2026 - Present',
     location: 'Dubai, UAE · On-site',
     highlights: [
-      'Sole engineer of NezeX One (nezexone.com), a multi-tenant cloud ERP live in production in the UAE and used daily by its client - 11 Django apps with per-tenant data isolation and multiple branches per business, on Django REST Framework, PostgreSQL and Next.js/TypeScript.',
+      'Sole engineer of NezeX One (nezexone.com), a unified, multi-tenant SaaS ERP live in production in the UAE and used daily by its client - 18 Django apps with per-tenant data isolation and multiple branches per business, on Django REST Framework, PostgreSQL and Next.js/TypeScript.',
       'Implemented UAE VAT tax invoices with TRN, locked issued invoices corrected through credit notes, and custom payment terms with due-date calculation.',
       'Designed role-based access control with 29 granular permissions and 8 customisable default roles, enforced centrally on every API request.',
-      'Wrote 527 automated backend tests in a GitHub Actions CI pipeline, ran 127 schema and data migrations on the live PostgreSQL database, and built a deployment script that backs up the database, uploads Docker images and restarts services on AWS EC2 and S3.',
+      'Wrote 1,400+ automated backend tests with a GitHub Actions CI pipeline, designed 159 database models on PostgreSQL, and built a deployment script that backs up the database, uploads Docker images and restarts services on AWS EC2 and S3.',
       'Built Al Fath for an Abu Dhabi accounting and tax firm - a bilingual (English/Arabic) public website plus a staff practice-management system: NestJS REST API on PostgreSQL/Prisma with per-module permissions, optimistic locking, a transactional field-level audit log, login rate limiting, least-privilege database roles and 250+ Vitest tests.',
       'Responsible for the company\'s production e-commerce website (azcstore.info) - Next.js, Node.js and MongoDB with Stripe and PayPal payments, Next.js SEO, Google Analytics, Sentry error monitoring and an OpenAI-powered customer engagement feature.',
       'Designed and built thenibx.com with React and Vite for NIBX L.L.C., AZC\'s US partner and a bulk electronics supplier in Miami, Florida.',

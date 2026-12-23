@@ -10,8 +10,8 @@ import Ledger from './Ledger'
 const trackRecord = [
   { label: 'Years shipping software', value: '4+' },
   { label: 'Projects delivered', value: '45+' },
-  { label: 'Tests on NezeX One', value: '527' },
-  { label: 'Live database migrations', value: '127' },
+  { label: 'Tests on NezeX One', value: '1,400+' },
+  { label: 'Database models on NezeX One', value: '159' },
   { label: 'Permissions on NezeX One', value: '29' },
 ]
 
@@ -38,7 +38,7 @@ const About = () => {
 
               <p className='text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8'>
                 Right now I&apos;m the only engineer on NezeX One, a
-                multi-tenant cloud ERP that a UAE business uses daily for sales,
+                unified, multi-tenant SaaS ERP that a UAE business uses daily for sales,
                 purchasing, inventory and VAT invoicing. I care most about the
                 unglamorous parts &mdash; permissions, audit trails, safe
                 migrations and fast queries &mdash; because they keep the

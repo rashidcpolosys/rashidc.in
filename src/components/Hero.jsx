@@ -35,9 +35,9 @@ const Hero = () => {
           <RotatingHeadline />
 
           <h1 className='text-zinc-500 dark:text-zinc-400 font-normal text-base sm:text-lg max-w-[44ch] mb-8 lg:mb-10'>
-            I&rsquo;m Rashid C, building business software in Dubai for 4
-            years, including NezeX, an ERP running in production for a UAE
-            business.
+            I&rsquo;m Rashid C, a full stack developer in Dubai with around 4
+            years of experience building business software, including NezeX
+            One, an ERP running in production for a UAE business.
           </h1>
         </div>
 

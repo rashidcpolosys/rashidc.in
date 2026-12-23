@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     q: 'What does Rashid C build?',
-    a: 'Multi-tenant ERP and SaaS platforms, UAE VAT-compliant invoicing, practice management systems, e-commerce websites with Stripe and PayPal, and REST APIs. His work includes NezeX One (a cloud ERP live in the UAE), Al Fath (a system for an Abu Dhabi accounting firm) and azcstore.info.',
+    a: 'Multi-tenant ERP and SaaS platforms, UAE VAT-compliant invoicing, practice management systems, e-commerce websites with Stripe and PayPal, and REST APIs. His work includes NezeX One (a SaaS ERP live in the UAE), Al Fath (a system for an Abu Dhabi accounting firm) and azcstore.info.',
   },
   {
     q: 'Which technologies does Rashid C use?',
@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: 'What is NezeX One?',
-    a: 'NezeX One is a multi-tenant cloud ERP built by Rashid C as its sole engineer. It is live in production in the UAE, with UAE VAT tax invoices, credit notes, inventory, role-based access with 29 permissions, and 527 automated tests.',
+    a: 'NezeX One is a unified, multi-tenant SaaS ERP built by Rashid C as its sole engineer. It is live in production in the UAE, with UAE VAT tax invoices, credit notes, inventory, role-based access with 29 permissions, and 1,400+ automated tests.',
   },
   {
     q: 'Is Rashid C available for hire?',
