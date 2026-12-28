@@ -1,13 +1,13 @@
 import { requireAdmin } from '@/lib/server/admin'
-import { getPictures } from '@/lib/server/pictures'
+import { getPictures } from '@/lib/server/content'
 import PictureCard from './PictureCard'
-import { slots } from './slots'
+import { getSlots } from './slots'
 
 export const metadata = { title: 'Pictures' }
 
 export default async function PicturesPage() {
   await requireAdmin()
-  const pictures = await getPictures()
+  const [slots, pictures] = await Promise.all([getSlots(), getPictures()])
 
   return (
     <main>
@@ -25,6 +25,7 @@ export default async function PicturesPage() {
             label={label}
             picture={pictures[slot] ?? original}
             isUploaded={slot in pictures}
+            hasOriginal={Boolean(original)}
             square={square}
           />
         ))}

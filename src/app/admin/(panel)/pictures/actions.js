@@ -1,28 +1,25 @@
 'use server'
 
 import { randomUUID } from 'node:crypto'
-import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/server/admin'
 import { getSql } from '@/lib/server/db'
 import { preparePicture } from '@/lib/server/image'
+import { failed, refreshSite } from '@/lib/server/publish'
 import { putObject } from '@/lib/server/storage'
 import { MAX_UPLOAD_BYTES } from '../../upload'
-import { slots } from './slots'
+import { getSlots } from './slots'
 
-const findSlot = (name) => slots.find(({ slot }) => slot === name)
-
-const failed = (what, error) => {
-  console.error(`[admin] ${what} failed:`, error.message)
-  return { error: 'That did not work. Try again.' }
-}
-
-/** Every page under the root layout: home, case studies, pop-ups and the share preview. */
-const refreshSite = () => revalidatePath('/', 'layout')
+const findSlot = async (name) => (await getSlots()).find(({ slot }) => slot === name)
 
 export async function publishPicture(_state, formData) {
   await requireAdmin()
 
-  const target = findSlot(formData.get('id'))
+  let target
+  try {
+    target = await findSlot(formData.get('id'))
+  } catch (error) {
+    return failed('finding the picture', error)
+  }
   if (!target) return { error: 'This picture is no longer on the site.' }
 
   const file = formData.get('file')
@@ -68,19 +65,16 @@ export async function publishPicture(_state, formData) {
   return { ok: true }
 }
 
-/** Back to the picture that ships with the code. The uploaded one stays in the history. */
-export async function restoreOriginal(_state, formData) {
+/** Back to the picture that ships with the code, if there is one. The uploaded one stays in the history. */
+export async function removePicture(_state, formData) {
   await requireAdmin()
-
-  const target = findSlot(formData.get('id'))
-  if (!target) return { error: 'This picture is no longer on the site.' }
 
   try {
     await getSql()`
       UPDATE content_items SET published = NULL, published_at = NULL, updated_at = now()
-      WHERE collection = 'picture' AND slug = ${target.slot}`
+      WHERE collection = 'picture' AND slug = ${String(formData.get('id'))}`
   } catch (error) {
-    return failed('restoring the original picture', error)
+    return failed('removing the picture', error)
   }
 
   refreshSite()

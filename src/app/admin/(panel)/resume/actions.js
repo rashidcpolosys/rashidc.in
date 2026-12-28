@@ -5,15 +5,11 @@ import { refresh, revalidatePath } from 'next/cache'
 import * as z from 'zod'
 import { requireAdmin } from '@/lib/server/admin'
 import { getSql } from '@/lib/server/db'
+import { failed } from '@/lib/server/publish'
 import { deleteObject, putObject } from '@/lib/server/storage'
 import { MAX_UPLOAD_BYTES } from '../../upload'
 
 const Id = z.string().regex(/^\d{1,18}$/)
-
-const failed = (what, error) => {
-  console.error(`[admin] ${what} failed:`, error.message)
-  return { error: 'That did not work. Try again.' }
-}
 
 /** Saves the PDF and makes it the resume visitors get. */
 export async function publishResume(_state, formData) {

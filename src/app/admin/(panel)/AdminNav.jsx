@@ -5,8 +5,10 @@ import { usePathname } from 'next/navigation'
 
 const pages = [
   { href: '/admin', label: 'Status' },
-  { href: '/admin/resume', label: 'Resume' },
+  { href: '/admin/projects', label: 'Projects' },
+  { href: '/admin/experience', label: 'Experience' },
   { href: '/admin/pictures', label: 'Pictures' },
+  { href: '/admin/resume', label: 'Resume' },
 ]
 
 const AdminNav = () => {
@@ -15,7 +17,7 @@ const AdminNav = () => {
   return (
     <nav aria-label='Admin' className='flex flex-wrap gap-2'>
       {pages.map(({ href, label }) => {
-        const isCurrent = pathname === href
+        const isCurrent = pathname === href || (href !== '/admin' && pathname.startsWith(`${href}/`))
         return (
           <Link
             key={href}

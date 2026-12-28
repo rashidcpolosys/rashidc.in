@@ -1,18 +1,26 @@
+import { notFound } from 'next/navigation'
 import { ImageResponse } from 'next/og'
-import { caseStudies, getCaseStudy } from '@/data/projects'
+import { getCaseStudies, getCaseStudy } from '@/lib/server/content'
+
+// Built once and served as a ready page. The admin refreshes it when something
+// changes; once a day it also refreshes by itself.
+export const dynamic = 'force-static'
+export const revalidate = 86400
 
 export const alt = 'Project case study by Rashid C'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }))
+export async function generateStaticParams() {
+  return (await getCaseStudies()).map(({ slug }) => ({ slug }))
 }
 
 /** The preview shown when a project page is shared. */
 export default async function OpenGraphImage({ params }) {
   const { slug } = await params
-  const { name, headline } = getCaseStudy(slug).caseStudy
+  const project = await getCaseStudy(slug)
+  if (!project) notFound()
+  const { name, headline } = project.caseStudy
 
   return new ImageResponse(
     (

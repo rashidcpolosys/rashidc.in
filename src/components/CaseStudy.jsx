@@ -3,19 +3,18 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 
 import Ledger from './Ledger'
-import { caseStudies } from '@/data/projects'
-import { getPictures } from '@/lib/server/pictures'
+import { getCaseStudies } from '@/lib/server/content'
 
 /**
  * The body of a case study. Used by the full page (/projects/[slug]) and by
  * the pop-up that opens over the home page.
  */
 const CaseStudy = async ({ project, inModal = false }) => {
-  const { slug, imgSrc, projectLink, caseStudy } = project
+  const { slug, picture, projectLink, caseStudy } = project
   const { name, headline, summary, role, company, period, linkLabel, stats, highlights, stack } =
     caseStudy
-  const { [slug]: picture = imgSrc } = await getPictures()
 
+  const caseStudies = await getCaseStudies()
   const position = caseStudies.findIndex((item) => item.slug === slug)
   const next = caseStudies[(position + 1) % caseStudies.length]
   const headingId = `case-study-${slug}`
@@ -47,10 +46,12 @@ const CaseStudy = async ({ project, inModal = false }) => {
       </p>
 
       <div className='flex flex-wrap items-center gap-3 mb-10'>
-        <a href={projectLink} target='_blank' rel='noopener noreferrer' className='btn btn-primary'>
-          {linkLabel}
-          <ArrowUpRight aria-hidden='true' />
-        </a>
+        {projectLink && (
+          <a href={projectLink} target='_blank' rel='noopener noreferrer' className='btn btn-primary'>
+            {linkLabel || 'Visit website'}
+            <ArrowUpRight aria-hidden='true' />
+          </a>
+        )}
 
         {inModal && (
           // A plain link, so it loads the full page instead of reopening this pop-up.
@@ -60,16 +61,18 @@ const CaseStudy = async ({ project, inModal = false }) => {
         )}
       </div>
 
-      <figure className='img-box aspect-video rounded-2xl mb-12 ring-1 ring-inset ring-white/10'>
-        <Image
-          src={picture}
-          alt={`${name} screenshot`}
-          sizes='(min-width: 1280px) 1088px, 100vw'
-          placeholder='blur'
-          preload={!inModal}
-          className='img-cover'
-        />
-      </figure>
+      {picture && (
+        <figure className='img-box aspect-video rounded-2xl mb-12 ring-1 ring-inset ring-white/10'>
+          <Image
+            src={picture}
+            alt={`${name} screenshot`}
+            sizes='(min-width: 1280px) 1088px, 100vw'
+            placeholder='blur'
+            preload={!inModal}
+            className='img-cover'
+          />
+        </figure>
+      )}
 
       <div className='grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-14'>
         <section aria-labelledby={`${headingId}-built`}>
@@ -117,19 +120,21 @@ const CaseStudy = async ({ project, inModal = false }) => {
         </aside>
       </div>
 
-      <Link
-        href={`/projects/${next.slug}`}
-        className='group mt-14 flex items-center justify-between gap-4 rounded-2xl p-6 bg-zinc-200/80 dark:bg-zinc-800/50 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800'
-      >
-        <span>
-          <span className='block text-sm text-zinc-500 dark:text-zinc-400 mb-1'>Next project</span>
-          <span className='title-1'>{next.caseStudy.name}</span>
-        </span>
-        <ArrowRight
-          className='text-sky-600 dark:text-sky-400 shrink-0 transition-transform group-hover:translate-x-1'
-          aria-hidden='true'
-        />
-      </Link>
+      {next.slug !== slug && (
+        <Link
+          href={`/projects/${next.slug}`}
+          className='group mt-14 flex items-center justify-between gap-4 rounded-2xl p-6 bg-zinc-200/80 dark:bg-zinc-800/50 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800'
+        >
+          <span>
+            <span className='block text-sm text-zinc-500 dark:text-zinc-400 mb-1'>Next project</span>
+            <span className='title-1'>{next.caseStudy.name}</span>
+          </span>
+          <ArrowRight
+            className='text-sky-600 dark:text-sky-400 shrink-0 transition-transform group-hover:translate-x-1'
+            aria-hidden='true'
+          />
+        </Link>
+      )}
     </article>
   )
 }

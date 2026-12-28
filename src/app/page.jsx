@@ -10,7 +10,7 @@ import Skill from '@/components/Skill'
 import Work from '@/components/Work'
 import { profilePageJsonLd } from '@/data/site'
 
-// Built once and served as a ready page. The admin refreshes it when a picture
+// Built once and served as a ready page. The admin refreshes it when something
 // changes; once a day it also refreshes by itself.
 export const dynamic = 'force-static'
 export const revalidate = 86400

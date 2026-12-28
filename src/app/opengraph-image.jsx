@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
-import { getPictures } from '@/lib/server/pictures'
+import { getPictures } from '@/lib/server/content'
 import { getObject } from '@/lib/server/storage'
 
-// Built once and served as a ready page. The admin refreshes it when a picture
+// Built once and served as a ready page. The admin refreshes it when something
 // changes; once a day it also refreshes by itself.
 export const dynamic = 'force-static'
 export const revalidate = 86400

@@ -56,10 +56,10 @@ export default async function ResumePage() {
                 <a href={`/admin/resume/${id}`} target='_blank' className='btn btn-outline'>View</a>
                 {!is_current && (
                   <>
-                    <ActionButton action={makeResumeCurrent} id={id} label='Make current' />
+                    <ActionButton action={makeResumeCurrent} fields={{ id }} label='Make current' />
                     <ActionButton
                       action={deleteResume}
-                      id={id}
+                      fields={{ id }}
                       label='Delete'
                       question={`Delete ${filename}? This can't be undone.`}
                     />

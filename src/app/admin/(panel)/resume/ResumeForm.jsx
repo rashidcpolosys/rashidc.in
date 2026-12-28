@@ -1,7 +1,8 @@
 'use client'
 
 import { useActionState, useState } from 'react'
-import { MAX_UPLOAD_BYTES, withErrorMessage } from '../../upload'
+import { MAX_UPLOAD_BYTES } from '../../upload'
+import { withErrorMessage } from '../withErrorMessage'
 import { publishResume } from './actions'
 
 const ResumeForm = () => {

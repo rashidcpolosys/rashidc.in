@@ -2,19 +2,19 @@
 
 import Image from 'next/image'
 import { useActionState, useEffect, useState } from 'react'
-import { withErrorMessage } from '../../upload'
 import ActionButton from '../ActionButton'
-import { publishPicture, restoreOriginal } from './actions'
+import { withErrorMessage } from '../withErrorMessage'
+import { publishPicture, removePicture } from './actions'
 import { ACCEPTED_TYPES, fitForUpload } from './fitForUpload'
 
 /** One picture on the site: choose a new one, check the preview, publish. */
-const PictureCard = ({ slot, label, picture, isUploaded, square = false }) => {
+const PictureCard = ({ slot, label, picture, isUploaded, hasOriginal, square = false }) => {
   const [chosen, setChosen] = useState(null)
   const [unreadable, setUnreadable] = useState(false)
   const [state, publish, pending] = useActionState(withErrorMessage(publishPicture), null)
 
   // Publishing brings in a new `picture`, which ends the preview by itself.
-  const preview = chosen?.replaces === picture.src ? chosen : null
+  const preview = chosen?.replaces === picture?.src ? chosen : null
   const previewUrl = preview?.url
   useEffect(() => () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl)
@@ -28,7 +28,7 @@ const PictureCard = ({ slot, label, picture, isUploaded, square = false }) => {
     setUnreadable(false)
     try {
       const upload = await fitForUpload(file)
-      setChosen({ file: upload, url: URL.createObjectURL(upload), replaces: picture.src })
+      setChosen({ file: upload, url: URL.createObjectURL(upload), replaces: picture?.src })
     } catch {
       setChosen(null)
       setUnreadable(true)
@@ -50,18 +50,26 @@ const PictureCard = ({ slot, label, picture, isUploaded, square = false }) => {
             : 'img-box aspect-video'
         }`}
       >
-        <Image
-          src={preview?.url ?? picture}
-          alt=''
-          fill
-          sizes='(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw'
-          className={`object-cover ${square ? 'object-top' : ''}`}
-        />
+        {(preview || picture) && (
+          <Image
+            src={preview?.url ?? picture}
+            alt=''
+            fill
+            sizes='(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw'
+            className={`object-cover ${square ? 'object-top' : ''}`}
+          />
+        )}
       </div>
 
       <h2 className='text-sm font-medium'>{label}</h2>
       <p className='mb-3 text-sm text-zinc-500 dark:text-zinc-400'>
-        {preview ? 'Preview, not published yet' : isUploaded ? 'Uploaded picture' : 'Original picture'}
+        {preview
+          ? 'Preview, not published yet'
+          : isUploaded
+            ? 'Uploaded picture'
+            : hasOriginal
+              ? 'Original picture'
+              : 'No picture yet'}
       </p>
 
       <div aria-live='polite' className='text-sm'>
@@ -105,10 +113,12 @@ const PictureCard = ({ slot, label, picture, isUploaded, square = false }) => {
             </label>
             {isUploaded && (
               <ActionButton
-                action={restoreOriginal}
-                id={slot}
-                label='Use original'
-                question={`Go back to the original picture for ${label}?`}
+                action={removePicture}
+                fields={{ id: slot }}
+                label={hasOriginal ? 'Use original' : 'Remove'}
+                question={
+                  hasOriginal ? `Go back to the original picture for ${label}?` : `Remove the picture for ${label}?`
+                }
               />
             )}
           </>

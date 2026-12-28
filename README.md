@@ -14,10 +14,11 @@ npm run lint
 
 ## Where to change things
 
+- Projects, work experience, education, resume and pictures: `/admin` on the live site, no deploy needed
 - Contact details and social links: `src/data/contact.js`
-- Projects and case studies: `src/data/projects.js`
 - Site title, description and structured data: `src/data/site.js`
-- Resume, profile photo and project pictures: `/admin` on the live site, no deploy needed. The files in `src/files` and `src/images` are what visitors get until something is uploaded.
+
+The site starts with the content in the code: `src/data/projects.js`, `src/data/experience.js`, `src/images` and `src/files`. After **Copy my content here** has been pressed in the admin, projects and experience come from the database, so editing those two files no longer changes the site. An uploaded picture or resume replaces the one in the code in the same way.
 
 The contact form needs `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` set (a free key from web3forms.com).
 

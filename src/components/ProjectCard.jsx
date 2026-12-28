@@ -16,12 +16,9 @@ const accents = [
 
 const MAX_VISIBLE_TAGS = 3
 
-/**
- * Cards with a case study open it on this site; the rest open the live project.
- * `picture` is the one uploaded in the admin, if any.
- */
-const ProjectCard = ({ project, picture, index = 0 }) => {
-  const { slug, imgSrc, title, tags, projectLink, caseStudy, inProgress, region } = project
+/** Cards with a case study open it on this site; the rest open the live project, if it has a link. */
+const ProjectCard = ({ project, index = 0 }) => {
+  const { slug, picture, title, tags, projectLink, caseStudy, inProgress, region } = project
   const accent = accents[index % accents.length]
   const visibleTags = tags.slice(0, MAX_VISIBLE_TAGS)
   const hiddenCount = tags.length - MAX_VISIBLE_TAGS
@@ -61,13 +58,22 @@ const ProjectCard = ({ project, picture, index = 0 }) => {
             In progress
           </span>
         )}
-        <Image
-          src={picture ?? imgSrc}
-          alt={`${title} screenshot`}
-          sizes='(min-width: 1024px) 260px, (min-width: 640px) 45vw, 50vw'
-          placeholder='blur'
-          className='img-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:!transform-none'
-        />
+        {picture ? (
+          <Image
+            src={picture}
+            alt={`${title} screenshot`}
+            sizes='(min-width: 1024px) 260px, (min-width: 640px) 45vw, 50vw'
+            placeholder='blur'
+            className='img-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:!transform-none'
+          />
+        ) : (
+          <span
+            aria-hidden='true'
+            className='absolute inset-0 grid place-items-center p-8 text-center font-medium text-zinc-500 dark:text-zinc-300'
+          >
+            {title}
+          </span>
+        )}
         {/* Soft shade from the bottom on hover */}
         <div
           aria-hidden='true'
@@ -103,7 +109,7 @@ const ProjectCard = ({ project, picture, index = 0 }) => {
           </div>
         </div>
 
-        {!inProgress && (
+        {(caseStudy || projectLink) && (
           <div className='w-11 h-11 rounded-xl place-items-center bg-sky-400 text-zinc-950 shrink-0 self-start grid shadow-[0_6px_16px_-8px_rgba(14,165,233,0.8)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 motion-reduce:!transform-none'>
             <Arrow
               aria-hidden='true'
@@ -117,13 +123,13 @@ const ProjectCard = ({ project, picture, index = 0 }) => {
         )}
       </div>
 
-      {inProgress ? null : caseStudy ? (
+      {caseStudy ? (
         <Link
           href={`/projects/${slug}`}
           aria-label={`Read about ${caseStudy.name}`}
           className='absolute inset-0 rounded-2xl'
         ></Link>
-      ) : (
+      ) : projectLink ? (
         <a
           href={projectLink}
           target='_blank'
@@ -131,7 +137,7 @@ const ProjectCard = ({ project, picture, index = 0 }) => {
           aria-label={`Open project: ${title}`}
           className='absolute inset-0 rounded-2xl'
         ></a>
-      )}
+      ) : null}
     </div>
   )
 }

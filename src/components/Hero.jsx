@@ -9,7 +9,7 @@ import { ButtonOutline } from './Button'
 import { DownloadCvButton } from './DownloadCvButton'
 import { RotatingHeadline } from './RotatingHeadline'
 import originalProfile from '@/images/profile.png'
-import { getPictures } from '@/lib/server/pictures'
+import { getPictures } from '@/lib/server/content'
 
 const Hero = async () => {
   const { profile = originalProfile } = await getPictures()

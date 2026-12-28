@@ -2,27 +2,27 @@ import { notFound } from 'next/navigation'
 
 import CaseStudy from '@/components/CaseStudy'
 import JsonLd from '@/components/JsonLd'
-import { caseStudies, getCaseStudy } from '@/data/projects'
 import { personReference, SITE_NAME, SITE_URL } from '@/data/site'
+import { getCaseStudies, getCaseStudy } from '@/lib/server/content'
 
-// Built once and served as a ready page. The admin refreshes it when a picture
-// changes; once a day it also refreshes by itself.
+// Built once and served as a ready page. The admin refreshes it when something
+// changes; once a day it also refreshes by itself. A project added after the
+// build gets its page at the first visit; an unknown address is a 404.
 export const dynamic = 'force-static'
 export const revalidate = 86400
 
-/** Only the case studies below exist; any other slug is a 404. */
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }))
+export async function generateStaticParams() {
+  return (await getCaseStudies()).map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const project = getCaseStudy(slug)
+  const project = await getCaseStudy(slug)
   if (!project) return {}
 
-  const { seoTitle: title, seoDescription: description } = project.caseStudy
+  const { name, headline, summary, seoTitle, seoDescription } = project.caseStudy
+  const title = seoTitle || `${name}: ${headline}`
+  const description = seoDescription || summary
   const url = `/projects/${slug}`
 
   return {
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ProjectPage({ params }) {
   const { slug } = await params
-  const project = getCaseStudy(slug)
+  const project = await getCaseStudy(slug)
   if (!project) notFound()
 
   const { name, headline, summary, stack } = project.caseStudy

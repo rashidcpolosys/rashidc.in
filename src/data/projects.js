@@ -13,6 +13,9 @@ import project1 from '@/images/project-1.png'
 import project3 from '@/images/project-3.png'
 
 /**
+ * Starting content for the projects, and the original picture of each. Once it
+ * has been copied into the admin, the site reads the text from the database.
+ *
  * Projects with a `caseStudy` get their own page at /projects/[slug].
  * The others link straight to the live site or repo.
  */
@@ -221,8 +224,3 @@ export const projects = [
     projectLink: 'https://github.com/Rashid-C/mern-blog',
   },
 ]
-
-export const caseStudies = projects.filter((project) => project.caseStudy)
-
-export const getCaseStudy = (slug) =>
-  caseStudies.find((project) => project.slug === slug)

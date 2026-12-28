@@ -5,8 +5,7 @@
 
 import ProjectBrowser from './ProjectBrowser'
 import ProjectCard from './ProjectCard'
-import { projects } from '@/data/projects'
-import { getPictures } from '@/lib/server/pictures'
+import { getProjects } from '@/lib/server/content'
 
 /** Technologies that come with another one, so the tech filters find every project that uses them. */
 const IMPLIED_TECH = {
@@ -27,7 +26,7 @@ const techFor = ({ tags = [], caseStudy }) => {
 }
 
 const Work = async () => {
-  const pictures = await getPictures()
+  const projects = await getProjects()
 
   return (
     <section id='work' className='section'>
@@ -48,7 +47,7 @@ const Work = async () => {
               key: project.slug,
               region: project.region,
               tags: techFor(project),
-              card: <ProjectCard project={project} picture={pictures[project.slug]} index={index} />,
+              card: <ProjectCard project={project} index={index} />,
             }))}
           />
         </div>
