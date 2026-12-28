@@ -21,6 +21,18 @@ npm run lint
 
 The contact form needs `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` set (a free key from web3forms.com).
 
+## Admin backend
+
+`/admin` uses Neon for the database, login and files. Setup, once:
+
+1. Create a Neon project in a region that has Object Storage, and turn on login: Better Auth page > Enable Auth.
+2. Create a **private** storage bucket, then a credential under Settings > Credentials with `storage:read` and `storage:write`. Use the same branch for both.
+3. Copy the admin lines from `.env.example` into a new file, `.env.local`, and fill them in there. Never put real values in `.env.example`: git tracks it.
+4. `npm run db:migrate` creates the tables. Run it again whenever `db/migrations` gets a new file.
+5. `npm run admin:create` creates the one admin account.
+6. Turn off new sign-ups: `npx neon login`, then `npx neon neon-auth config email-password update --disable-sign-up`. With several Neon projects or organisations, add `--project-id` (Neon Console > Settings).
+7. For the live site, add the same values in Vercel and add the site's address as a trusted domain in Neon Auth.
+
 ## SEO Workflow
 
 For Search Console, Bing verification, indexing and monthly SEO tasks, see [SEO_PLAYBOOK.md](SEO_PLAYBOOK.md).

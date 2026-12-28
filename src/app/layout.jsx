@@ -11,7 +11,7 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import JsonLd from '@/components/JsonLd'
-import SmoothScroll from '@/components/SmoothScroll'
+import SiteChrome from '@/components/SiteChrome'
 import BackToTop from '@/components/BackToTop'
 import {
   SITE_DESCRIPTION,
@@ -97,14 +97,19 @@ export default function RootLayout({ children, modal }) {
       </head>
       <body>
         <JsonLd data={siteJsonLd} />
-        <SmoothScroll>
-          <Header />
+        <SiteChrome
+          header={<Header />}
+          footer={
+            <>
+              <Footer />
+              <FloatingWhatsApp />
+              <BackToTop />
+            </>
+          }
+        >
           {children}
           {modal}
-          <Footer />
-          <FloatingWhatsApp />
-          <BackToTop />
-        </SmoothScroll>
+        </SiteChrome>
       </body>
     </html>
   )
