@@ -8,8 +8,8 @@ import { ArrowUpRight } from 'lucide-react'
 import Ledger from './Ledger'
 
 const trackRecord = [
-  { label: 'Years shipping software', value: '4+' },
-  { label: 'Projects delivered', value: '45+' },
+  { label: 'Years shipping software', value: '~4' },
+  { label: 'Projects delivered', value: '11+' },
   { label: 'Tests on NezeX One', value: '1,400+' },
   { label: 'Database models on NezeX One', value: '159' },
   { label: 'Permissions on NezeX One', value: '29' },

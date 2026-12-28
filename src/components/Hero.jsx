@@ -37,7 +37,9 @@ const Hero = () => {
           <h1 className='text-zinc-500 dark:text-zinc-400 font-normal text-base sm:text-lg max-w-[44ch] mb-8 lg:mb-10'>
             I&rsquo;m Rashid C, a full stack developer in Dubai with around 4
             years of experience building business software, including NezeX
-            One, an ERP running in production for a UAE business.
+            One, an ERP running in production for a UAE business. I work directly
+            with the client on-site, from requirements to release and daily
+            support.
           </h1>
         </div>
 

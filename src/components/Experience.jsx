@@ -13,6 +13,7 @@ const experiences = [
     location: 'Dubai, UAE · On-site',
     highlights: [
       'Sole engineer of NezeX One (nezexone.com), a unified, multi-tenant SaaS ERP live in production in the UAE and used daily by its client - 18 Django apps with per-tenant data isolation and multiple branches per business, on Django REST Framework, PostgreSQL and Next.js/TypeScript.',
+      'Worked directly with the client throughout: on-site at their office and the owner\'s home, remotely from India, and now on-site in Dubai; gathered requirements, delivered releases, trained staff and supported daily operations.',
       'Implemented UAE VAT tax invoices with TRN, locked issued invoices corrected through credit notes, and custom payment terms with due-date calculation.',
       'Designed role-based access control with 29 granular permissions and 8 customisable default roles, enforced centrally on every API request.',
       'Wrote 1,400+ automated backend tests with a GitHub Actions CI pipeline, designed 159 database models on PostgreSQL, and built a deployment script that backs up the database, uploads Docker images and restarts services on AWS EC2 and S3.',

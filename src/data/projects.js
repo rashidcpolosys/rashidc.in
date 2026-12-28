@@ -44,6 +44,8 @@ export const projects = [
         { label: 'Customisable default roles', value: '8' },
       ],
       highlights: [
+        'Worked directly with the client throughout: on-site at their office and the owner\'s home, remotely from India, and now on-site in Dubai; gathered requirements, delivered releases, trained staff and supported daily operations.',
+        'Built the tailoring workflow (orders, production stages, per-line barcodes, alterations, piece-rate pay), POS counter sales, a CRM lead pipeline, and double-entry accounting with UAE VAT 201 returns and bank statement matching.',
         'Architected a unified, multi-tenant platform of 18 Django apps with per-tenant data isolation and multiple branches per business.',
         'Implemented UAE VAT tax invoices with TRN, locked issued invoices corrected through credit notes, and custom payment terms with due-date calculation.',
         'Designed role-based access control with 29 granular permissions and 8 customisable default roles, enforced centrally on every API request.',
@@ -51,7 +53,7 @@ export const projects = [
         'Wrote 1,400+ automated backend tests with a GitHub Actions CI pipeline.',
         'Built a deployment script that backs up the database, uploads Docker images and restarts the services without manual server steps.',
       ],
-      stack: ['Django', 'Django REST Framework', 'SimpleJWT', 'PostgreSQL', 'Next.js', 'TypeScript', 'Docker', 'Caddy', 'AWS EC2', 'AWS S3', 'GitHub Actions'],
+      stack: ['Django', 'Django REST Framework', 'SimpleJWT', 'PostgreSQL', 'Next.js', 'TypeScript', 'Docker', 'Redis', 'Celery', 'WebSockets', 'Caddy', 'AWS EC2', 'AWS S3', 'GitHub Actions'],
     },
   },
   {
@@ -157,7 +159,7 @@ export const projects = [
   {
     slug: 'mehar-pardha-tailor-management',
     imgSrc: mptms,
-    title: 'Mehar Pardha - Tailor Management',
+    title: 'Mehar Pardha TMS - First Version (PWA)',
     region: 'UAE',
     tags: ['Next.js', 'Django REST Framework', 'PostgreSQL', 'JWT Auth'],
     projectLink: 'https://tmsmp.vercel.app/',
@@ -168,7 +170,7 @@ export const projects = [
     title: 'Mehara Pardha E-commerce',
     region: 'UAE',
     tags: ['Next.js', 'Google OAuth', 'E-commerce', 'JWT Auth', 'Admin Dashboard'],
-    projectLink: 'https://meharcollective.vercel.app/',
+    projectLink: 'https://mehar.nezexone.info/',
   },
   {
     slug: 'nibx',
