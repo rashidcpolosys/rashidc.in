@@ -7,7 +7,8 @@ import { getAuth } from '@/lib/server/auth'
  */
 export default function proxy(request) {
   const auth = getAuth()
-  if (!auth) return NextResponse.next()
+  // Actions send their own redirect. One from here would look like a failed request to the page.
+  if (!auth || request.method === 'POST') return NextResponse.next()
   return auth.middleware({ loginUrl: '/admin/login' })(request)
 }
 

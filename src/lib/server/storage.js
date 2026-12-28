@@ -1,5 +1,10 @@
 import 'server-only'
-import { S3Client } from '@aws-sdk/client-s3'
+import {
+  DeleteObjectCommand,
+  GetObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from '@aws-sdk/client-s3'
 
 let client
 
@@ -24,4 +29,28 @@ export function getStorage() {
     requestChecksumCalculation: 'WHEN_REQUIRED',
   })
   return { client, bucket }
+}
+
+export async function putObject(key, body, contentType) {
+  const { client, bucket } = getStorage()
+  await client.send(
+    new PutObjectCommand({ Bucket: bucket, Key: key, Body: body, ContentType: contentType })
+  )
+}
+
+/** The file's bytes, or null if there is no such file. */
+export async function getObject(key) {
+  const { client, bucket } = getStorage()
+  try {
+    const { Body } = await client.send(new GetObjectCommand({ Bucket: bucket, Key: key }))
+    return await Body.transformToByteArray()
+  } catch (error) {
+    if (error.name === 'NoSuchKey') return null
+    throw error
+  }
+}
+
+export async function deleteObject(key) {
+  const { client, bucket } = getStorage()
+  await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }))
 }

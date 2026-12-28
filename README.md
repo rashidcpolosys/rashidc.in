@@ -17,13 +17,15 @@ npm run lint
 - Contact details and social links: `src/data/contact.js`
 - Projects and case studies: `src/data/projects.js`
 - Site title, description and structured data: `src/data/site.js`
-- CV: `public/Rashid_C_Full_Stack_Engineer_UAE.pdf`
+- Resume, profile photo and project pictures: `/admin` on the live site, no deploy needed. The files in `src/files` and `src/images` are what visitors get until something is uploaded.
 
 The contact form needs `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` set (a free key from web3forms.com).
 
 ## Admin backend
 
-`/admin` uses Neon for the database, login and files. Setup, once:
+`/admin` uses Neon for the database, login and files. Publishing on the live site updates its pages at once. Publishing from a local copy saves to the same database, but the live site only picks it up on its daily refresh or the next deploy.
+
+Setup, once:
 
 1. Create a Neon project in a region that has Object Storage, and turn on login: Better Auth page > Enable Auth.
 2. Create a **private** storage bucket, then a credential under Settings > Credentials with `storage:read` and `storage:write`. Use the same branch for both.

@@ -1,17 +1,33 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import sharp from 'sharp'
 import { ImageResponse } from 'next/og'
+import { getPictures } from '@/lib/server/pictures'
+import { getObject } from '@/lib/server/storage'
+
+// Built once and served as a ready page. The admin refreshes it when a picture
+// changes; once a day it also refreshes by itself.
+export const dynamic = 'force-static'
+export const revalidate = 86400
 
 export const alt = 'Rashid C, Full Stack Engineer in Dubai, UAE'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
+/** The photo uploaded in the admin or, if there is none, the one in the code. */
+async function getProfilePhoto() {
+  const { profile } = await getPictures()
+  if (!profile) return readFile(join(process.cwd(), 'src/images/profile.png'))
+
+  const photo = await getObject(profile.src.slice(1))
+  if (!photo) throw new Error('The profile photo is missing from storage')
+  return photo
+}
+
 /** The preview shown when the site is shared on WhatsApp, LinkedIn or X. */
 export default async function OpenGraphImage() {
-  const photo = await sharp(
-    await readFile(join(process.cwd(), 'src/images/profile.png'))
-  )
+  // Loaded here because every page imports this file for its size and alt text.
+  const { default: sharp } = await import('sharp')
+  const photo = await sharp(await getProfilePhoto())
     .resize(460, 460)
     .png()
     .toBuffer()

@@ -4,15 +4,17 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 
 import Ledger from './Ledger'
 import { caseStudies } from '@/data/projects'
+import { getPictures } from '@/lib/server/pictures'
 
 /**
  * The body of a case study. Used by the full page (/projects/[slug]) and by
  * the pop-up that opens over the home page.
  */
-const CaseStudy = ({ project, inModal = false }) => {
+const CaseStudy = async ({ project, inModal = false }) => {
   const { slug, imgSrc, projectLink, caseStudy } = project
   const { name, headline, summary, role, company, period, linkLabel, stats, highlights, stack } =
     caseStudy
+  const { [slug]: picture = imgSrc } = await getPictures()
 
   const position = caseStudies.findIndex((item) => item.slug === slug)
   const next = caseStudies[(position + 1) % caseStudies.length]
@@ -60,7 +62,7 @@ const CaseStudy = ({ project, inModal = false }) => {
 
       <figure className='img-box aspect-video rounded-2xl mb-12 ring-1 ring-inset ring-white/10'>
         <Image
-          src={imgSrc}
+          src={picture}
           alt={`${name} screenshot`}
           sizes='(min-width: 1280px) 1088px, 100vw'
           placeholder='blur'

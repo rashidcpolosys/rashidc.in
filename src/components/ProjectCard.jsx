@@ -16,8 +16,11 @@ const accents = [
 
 const MAX_VISIBLE_TAGS = 3
 
-/** Cards with a case study open it on this site; the rest open the live project. */
-const ProjectCard = ({ project, index = 0 }) => {
+/**
+ * Cards with a case study open it on this site; the rest open the live project.
+ * `picture` is the one uploaded in the admin, if any.
+ */
+const ProjectCard = ({ project, picture, index = 0 }) => {
   const { slug, imgSrc, title, tags, projectLink, caseStudy, inProgress, region } = project
   const accent = accents[index % accents.length]
   const visibleTags = tags.slice(0, MAX_VISIBLE_TAGS)
@@ -59,7 +62,7 @@ const ProjectCard = ({ project, index = 0 }) => {
           </span>
         )}
         <Image
-          src={imgSrc}
+          src={picture ?? imgSrc}
           alt={`${title} screenshot`}
           sizes='(min-width: 1024px) 260px, (min-width: 640px) 45vw, 50vw'
           placeholder='blur'

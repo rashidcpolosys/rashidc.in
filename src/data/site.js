@@ -6,7 +6,7 @@ export const SITE_TITLE = 'Rashid C | Full Stack Engineer in Dubai, UAE'
 export const SITE_DESCRIPTION =
   'Full Stack Engineer in Dubai, UAE, available immediately. 4 years building ERP, SaaS and e-commerce systems with Next.js, React, Node.js, Django and PostgreSQL.'
 
-export const CV_PATH = '/Rashid_C_Full_Stack_Engineer_UAE.pdf'
+export const CV_PATH = '/cv'
 export const CV_FILENAME = 'Rashid_C_Full_Stack_Engineer_UAE.pdf'
 
 const alternateNames = [

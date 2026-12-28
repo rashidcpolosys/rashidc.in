@@ -8,8 +8,6 @@ const contactFormKey =
   process.env.VITE_WEB3FORMS_ACCESS_KEY ||
   ''
 
-const CV_PATH = '/Rashid_C_Full_Stack_Engineer_UAE.pdf'
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -22,6 +20,11 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '4.5mb', // admin uploads; the default is 1 MB
+    },
+  },
   async redirects() {
     return [
       {
@@ -30,8 +33,9 @@ const nextConfig = {
         destination: 'https://www.rashidc.in/:path*',
         permanent: true,
       },
-      { source: '/resume', destination: CV_PATH, permanent: false },
-      { source: '/cv', destination: CV_PATH, permanent: false },
+      { source: '/resume', destination: '/cv', permanent: false },
+      // The PDF's address before the admin existed; old links and search results still use it.
+      { source: '/Rashid_C_Full_Stack_Engineer_UAE.pdf', destination: '/cv', permanent: false },
     ]
   },
   async headers() {

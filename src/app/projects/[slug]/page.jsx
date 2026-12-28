@@ -5,6 +5,11 @@ import JsonLd from '@/components/JsonLd'
 import { caseStudies, getCaseStudy } from '@/data/projects'
 import { personReference, SITE_NAME, SITE_URL } from '@/data/site'
 
+// Built once and served as a ready page. The admin refreshes it when a picture
+// changes; once a day it also refreshes by itself.
+export const dynamic = 'force-static'
+export const revalidate = 86400
+
 /** Only the case studies below exist; any other slug is a 404. */
 export const dynamicParams = false
 

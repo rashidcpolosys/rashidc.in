@@ -8,9 +8,12 @@ import { ArrowDown } from 'lucide-react'
 import { ButtonOutline } from './Button'
 import { DownloadCvButton } from './DownloadCvButton'
 import { RotatingHeadline } from './RotatingHeadline'
-import profile from '@/images/profile.png'
+import originalProfile from '@/images/profile.png'
+import { getPictures } from '@/lib/server/pictures'
 
-const Hero = () => {
+const Hero = async () => {
+  const { profile = originalProfile } = await getPictures()
+
   return (
     <section id='home' className='pt-24 sm:pt-28 lg:pt-36'>
       <div className='container grid md:grid-cols-2 md:grid-rows-[1fr_auto_auto_1fr] md:gap-x-10 lg:gap-x-14'>
