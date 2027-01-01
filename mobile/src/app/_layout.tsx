@@ -1,13 +1,18 @@
-import "../global.css"
+import "../global.css";
 
-import { Stack } from "expo-router";
+import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useColorScheme } from "react-native";
 
+import { darkTheme, lightTheme } from "@/shared/theme/navigation";
 export default function RootLayout() {
+  const colorScheme = useColorScheme();
   return (
     <>
-      <Stack screenOptions={{ headerShown: false }} />
-      <StatusBar style="auto" />
+      <ThemeProvider value={colorScheme === "dark" ? darkTheme : lightTheme}>
+        <Stack screenOptions={{ headerShown: false }} />
+        <StatusBar style="auto" />
+      </ThemeProvider>
     </>
   );
 }
