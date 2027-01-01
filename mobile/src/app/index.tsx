@@ -1,10 +1,10 @@
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 
 import ProfileCard from "@/features/portfolio/components/ProfileCard";
 
 export default function HomeScreen() {
   return (
-    <View style={styles.screen}>
+    <View className="flex-1 justify-center bg-background p-4">
       <ProfileCard
         name="Rashid C"
         role="Full Stack Engineer"
@@ -14,12 +14,3 @@ export default function HomeScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    justifyContent: "center",
-    padding: 16,
-    backgroundColor: "#18181b",
-  },
-});
