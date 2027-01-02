@@ -14,6 +14,7 @@ module.exports = {
         muted: themeColor("muted"),
         accent: themeColor("accent"),
         "on-accent": themeColor("on-accent"),
+        warning: themeColor("warning"),
       },
     },
   },
