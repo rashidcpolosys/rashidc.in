@@ -10,7 +10,16 @@ export default function RootLayout() {
   return (
     <>
       <ThemeProvider value={colorScheme === "dark" ? darkTheme : lightTheme}>
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="projects/[slug]"
+            options={{
+              title: "Project",
+              headerBackButtonDisplayMode: "minimal",
+            }}
+          />
+        </Stack>
         <StatusBar style="auto" />
       </ThemeProvider>
     </>

@@ -1,5 +1,6 @@
-import { Linking, Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
+import LinkButton from "@/shared/ui/LinkButton";
 type ProfileCardProps = {
   name: string;
   role: string;
@@ -21,16 +22,9 @@ export default function ProfileCard({
         <Text className="text-base text-muted">{location}</Text>
       ) : null}
 
-      <Pressable
-        accessibilityRole="link"
-        android_ripple={{ color: "#0369a1" }}
-        onPress={() => Linking.openURL(websiteUrl)}
-        className="mt-2 min-h-12 items-center justify-center overflow-hidden rounded-xl bg-accent ios:active:opacity-70"
-      >
-        <Text className="text-base font-semibold text-on-accent">
-          Visit Website
-        </Text>
-      </Pressable>
+      <View className="mt-2">
+        <LinkButton label="Visit Website" url={websiteUrl} />
+      </View>
     </View>
   );
 }
